@@ -10,6 +10,8 @@ Serve this folder with any static file server (for example, `python -m http.serv
 
 The bookstore finder and `events.html` use fictional sample records from `prototype-data.js` and `events.js`. These are deliberately labeled as samples in the UI and exist only to make the vibe filters, map pins, city selector, event cards, and date filters testable. They are not real bookstore or event recommendations.
 
+The `about.html` page introduces the three friends behind bookloop.
+
 Vibe categories use OR matching among selected tags within a category, and AND matching between categories. For example, selecting “Used books” and “Sci-fi & fantasy” in Selection matches either tag; adding “Cozy” in Atmosphere then requires the bookstore to also have that atmosphere tag. Search text is applied together with the vibe filters.
 
 ## Current data sourcing status
