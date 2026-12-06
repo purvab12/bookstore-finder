@@ -4,7 +4,7 @@ import { runInNewContext } from "node:vm";
 
 const read = (file) => readFileSync(new URL("../" + file, import.meta.url), "utf8");
 const prototype = { window: {} };
-runInNewContext(read("prototype-data.js"), prototype);
+runInNewContext(read("legacy/prototype-data.js"), prototype);
 const { stores } = prototype.window.bookloopPrototypeData;
 const seed = read("supabase/seed.sql");
 const migration = read("supabase/migrations/20261206000000_bookloop_directory.sql");

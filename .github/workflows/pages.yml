@@ -28,7 +28,7 @@ jobs:
       - name: Stage only the legacy static site
         run: |
           mkdir -p legacy-site
-          cp index.html events.html about.html app.js events.js prototype-data.js styles.css group_photo.jpg legacy-site/
+          cp legacy/{index.html,events.html,about.html,app.js,events.js,prototype-data.js,group_photo.jpg} styles.css legacy-site/
       - name: Upload site files
         uses: actions/upload-pages-artifact@v3
         with:

@@ -22,19 +22,26 @@ Bookloop is an independent bookstore finder for Singapore, New York City, and Ch
 
 | Where | What to change there |
 | --- | --- |
-| `app/bookstores/` | Public directory at `/bookstores` and profiles at `/bookstores/[city]/[slug]`. |
+| `app/page.tsx`, `app/bookstores/`, `app/api/bookstores/` | React directory, profile pages, and published catalog API. |
+| `app/about.html/`, `app/events.html/` | React replacements at the original About and Events URLs. Events still uses fictional listings. |
 | `app/admin/` | Team sign-in, bookstore editor, private preview, and server actions for saves, publication, and photo uploads. |
-| `app/components/` | Shared profile and directory UI, including browser-only Leaflet maps, custom pins, and opt-in location sorting. |
+| `app/components/` | Shared React UI, including the profile map, custom pins, and themed controls. |
 | `app/layout.tsx`, `app/bookloop.css`, `styles.css` | Shared Next.js layout, app-specific styles, and styles inherited from the static site. |
 | `lib/` | Supabase client setup (`supabase.ts`), catalog queries (`catalog.ts`), profile extras (`profile.ts`), shared models (`models.ts`), and editor input validation (`admin-fields.ts`). `proxy.ts` refreshes admin session cookies. |
 | `supabase/` | Local config, versioned SQL migrations, development fixtures, and database tests. See `supabase/README.md` for provisioning. |
 | `e2e/`, `playwright.config.ts` | Chromium tests for public browsing, permissions, and the admin publishing workflow. Playwright starts Next.js, not Supabase. |
-| Root `index.html`, `about.html`, `events.html`, `app.js`, `events.js`, `prototype-data.js` | Legacy GitHub Pages site. `scripts/stage-legacy.mjs` copies the legacy About and Events pages and their assets into `public/` before Next.js dev or build. Edit the source files, not the generated copies. |
+| `legacy/` | Original design and behavior references and the GitHub Pages fallback. `scripts/stage-legacy.mjs` copies the original photo for Next.js. |
+
+### Legacy cleanup after cutover
+
+- Keep the original directory, Events, and About sources as references while verifying visual and interaction parity and while GitHub Pages needs them. Keep `legacy/group_photo.jpg` because the React About page uses it.
+- Remove `legacy/prototype-data.js` only after moving the directory's city and tag definitions, migrating the Events page off it, and replacing the seed parity check. Keep `styles.css` as the shared theme.
+- Remove the staging script, its npm hooks, and obsolete rewrites only when nothing still relies on them. Retire the GitHub Pages workflow after cutover and once the static rollback site is no longer needed.
 
 ### Data and access boundaries
 
 - Public routes query Supabase anonymously so an editor session cannot expose drafts on a public page. Admin actions use the signed-in user's session. PostgreSQL row-level security checks the `admin` role in `public.users`, which links to `auth.users`.
-- Postgres is the source of truth for the new directory. `prototype-data.js` is legacy sample data, and `supabase/seed.sql` is local-only. If sample listings change, check seed parity with `node scripts/check-seed.mjs`.
+- Postgres is the source of truth for the new directory. `legacy/prototype-data.js` is legacy sample data, and `supabase/seed.sql` is local-only. If sample listings change, check seed parity with `node scripts/check-seed.mjs`.
 - Keep draft photos private and publish only approved copies. Use the local API URL and publishable key in `.env.local`. Never commit environment files, privileged keys, or secrets from generated Supabase state such as `supabase/.temp/`.
 
 ### Local checks

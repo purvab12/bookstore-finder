@@ -1,6 +1,6 @@
 # bookloop
 
-A bookstore finder for Singapore, New York City, and Chicago. The database-backed app uses Next.js and Supabase. The hosted directory reuses the original HTML and styles, and loads published listings when a city is selected. The original static site still works with sample data.
+A bookstore finder for Singapore, New York City, and Chicago. The database-backed app uses Next.js and Supabase. The hosted directory, About, and Events are React pages built to match the original HTML and shared stylesheet. The directory loads published listings when a city is selected. The standalone Events page still uses fictional listings. The original HTML and scripts remain in [legacy/](legacy/) as visual and behavior references and as the GitHub Pages fallback. Both versions use the root stylesheet.
 
 ## Run the database-backed app locally
 
@@ -42,15 +42,21 @@ npm run test:e2e
 Stop the dev server before Playwright. The suite launches its own Next.js server on port 3000 and expects the local Supabase stack to be running with the sample data. Do not point it at production.
 
 See [the Supabase setup notes](supabase/README.md) for the database and hosted project setup.
-For the later Vercel setup, select Node.js 22 and use `npm run build` as the build command so the prebuild step stages the legacy About and Events pages.
+For the later Vercel setup, select Node.js 22 and use `npm run build` as the build command so the prebuild step copies the original About photo into the public assets.
 
 ## Run the original static prototype
 
-Serve this folder with `python3 -m http.server 8000` and open [the prototype](http://localhost:8000). It loads Leaflet and map tiles over the internet.
+Stage the original pages and the shared stylesheet together, then open [the prototype](http://localhost:8000). This is the same file layout used by GitHub Pages. The static directory loads Leaflet and map tiles over the internet.
+
+```sh
+mkdir -p legacy-site
+cp legacy/* styles.css legacy-site/
+python3 -m http.server 8000 --directory legacy-site
+```
 
 ## Prototype data
 
-The bookstore finder and `events.html` use fictional sample records from `prototype-data.js` and `events.js`. These are deliberately labeled as samples in the UI and exist only to make the vibe filters, map pins, city selector, event cards, and date filters testable. They are not real bookstore or event recommendations.
+The bookstore finder and `events.html` use fictional sample records from `legacy/prototype-data.js` and `legacy/events.js`. These are deliberately labeled as samples in the UI and exist only to make the vibe filters, map pins, city selector, event cards, and date filters testable. They are not real bookstore or event recommendations.
 
 The `about.html` page introduces the three friends behind bookloop.
 

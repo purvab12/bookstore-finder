@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import SiteHeader from "./components/site-header";
 import "leaflet/dist/leaflet.css";
 import "../styles.css";
 import "./bookloop.css";
@@ -8,20 +9,12 @@ export const metadata: Metadata = {
   description: "Find independent bookstores and the people and places behind them.",
 };
 
+export const viewport: Viewport = { themeColor: "#fff9ee" };
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en">
     <body>
-      <header className="site-header">
-        <a className="wordmark" href="/" aria-label="bookloop home">
-          <span className="wordmark-icon" aria-hidden="true">b.</span>
-          <span>bookloop<span className="wordmark-period">.</span></span>
-        </a>
-        <nav className="site-nav" aria-label="Main navigation">
-          <a className="nav-link" href="/#cities">Bookshops</a>
-          <a className="nav-link" href="/events.html">Events <span aria-hidden="true">↗</span></a>
-          <a className="header-link" href="/about.html">About us <span aria-hidden="true">↘</span></a>
-        </nav>
-      </header>
+      <SiteHeader />
       <main>{children}</main>
       <footer className="site-footer">
         <span>Made for people who say “just one more book.”</span>

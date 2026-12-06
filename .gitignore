@@ -23,3 +23,6 @@ test-results/
 # Local Supabase CLI state can contain development credentials.
 /supabase/.branches/
 /supabase/.temp/
+
+# Staged GitHub Pages fallback.
+/legacy-site/

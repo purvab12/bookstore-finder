@@ -18,10 +18,27 @@ test("a seeded profile is publicly readable", async ({ page }) => {
   await expect(page.getByRole("contentinfo")).toContainText("Made for people who say “just one more book.”");
 });
 
-test("the legacy About and Events URLs still resolve", async ({ request }) => {
-  for (const path of ["/about.html", "/events.html"]) {
-    expect((await request.get(path)).status()).toBe(200);
-  }
+test("About preserves its URL, story, and photo", async ({ page }) => {
+  expect((await page.goto("/about.html"))?.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("A good bookshop is worth finding.");
+  await expect(page.getByRole("link", { name: "About us" })).toHaveAttribute("aria-current", "page");
+  const photo = page.getByRole("img", { name: "The three book-loving friends behind bookloop in San Francisco" });
+  await expect(photo).toBeVisible();
+  await expect.poll(() => photo.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+});
+
+test("Events preserves its URL, illustration, and combined filters", async ({ page }) => {
+  expect((await page.goto("/events.html"))?.status()).toBe(200);
+  await expect(page.getByRole("link", { name: "Events" })).toHaveAttribute("aria-current", "page");
+  await expect(page.locator(".events-hero-doodle svg")).toBeVisible();
+  await expect(page.locator(".event-card")).toHaveCount(11);
+  await page.getByLabel("City", { exact: true }).selectOption("chicago");
+  await expect(page.locator(".event-card")).toHaveCount(4);
+  await page.getByRole("button", { name: "Next 7 days" }).click();
+  await expect(page.locator(".event-card")).toHaveCount(2);
+  await page.getByRole("button", { name: "Readings" }).click();
+  await expect(page.locator(".event-card")).toHaveCount(1);
+  await expect(page.locator(".event-card")).toContainText("Local voices: an open-mic reading");
 });
 
 test("the directory filters by city and search even when map tiles fail", async ({ page }) => {
