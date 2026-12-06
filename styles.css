@@ -419,6 +419,28 @@ a:focus-visible,
   min-height: 500px;
 }
 
+.bookshop-pin svg {
+  display: block;
+  filter: drop-shadow(0 2px 2px rgb(41 35 61 / 35%));
+}
+
+.bookshop-pin-back {
+  fill: var(--green-dark);
+  stroke: var(--paper);
+}
+
+.bookshop-pin-selected .bookshop-pin-back {
+  fill: var(--ink);
+  stroke: #ffd068;
+  stroke-width: 3.5;
+}
+
+.bookshop-pin:focus-visible {
+  outline: 2px solid var(--green-dark);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
 .map-note {
   position: absolute;
   z-index: 500;
