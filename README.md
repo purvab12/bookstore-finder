@@ -41,7 +41,7 @@ npm run test:e2e
 
 Stop the dev server before Playwright. The suite launches its own Next.js server on port 3000 and expects the local Supabase stack to be running with the sample data. Do not point it at production.
 
-For component relationships and the deployment sequence, see [the implementation plan](DATABASE_IMPLEMENTATION_PLAN.md).
+See [the Supabase setup notes](supabase/README.md) for the database and hosted project setup.
 For the later Vercel setup, select Node.js 22 and use `npm run build` as the build command so the prebuild step stages the legacy About and Events pages.
 
 ## Run the original static prototype

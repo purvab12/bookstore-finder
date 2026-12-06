@@ -39,4 +39,4 @@ Bookloop is an independent bookstore finder for Singapore, New York City, and Ch
 
 ### Local checks
 
-Use Node.js 22 and follow `README.md` for setup. If the CLI is not installed globally, use `npx supabase` in place of `supabase`. Run `npm run typecheck` and `npm run build` for app changes. With local Supabase running, use `npx supabase test db` for database policies and `npm run test:e2e` for browser flows. Stop any dev server on port 3000 before Playwright starts its own. See `DATABASE_IMPLEMENTATION_PLAN.md` for the schema and hosting design.
+Use Node.js 22 and follow `README.md` for setup. If the CLI is not installed globally, use `npx supabase` in place of `supabase`. Run `npm run typecheck` and `npm run build` for app changes. With local Supabase running, use `npx supabase test db` for database policies and `npm run test:e2e` for browser flows. Stop any dev server on port 3000 before Playwright starts its own. See `supabase/README.md` for database setup and provisioning.
