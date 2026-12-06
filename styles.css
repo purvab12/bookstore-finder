@@ -1339,21 +1339,27 @@ h2 {
   }
 
   .about-photo {
-    width: min(100% - 10px, 460px);
+    width: min(100%, 460px);
     grid-column: 1;
     grid-row: auto;
     justify-self: center;
     margin: 12px auto 28px;
   }
 
-  .about-photo img {
-    height: clamp(220px, 68vw, 280px);
-    object-position: center 70%;
-  }
-
   .about-note {
     margin-bottom: 36px;
     padding: 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-photo {
+    width: min(100% - 32px, 320px);
+  }
+
+  .about-photo img {
+    height: clamp(145px, 42vw, 180px);
+    object-position: center 70%;
   }
 }
 
