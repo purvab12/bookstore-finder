@@ -671,6 +671,10 @@ a:focus-visible,
   transform: rotate(1.5deg);
 }
 
+.hero-art {
+  isolation: isolate;
+}
+
 .hero-art::before,
 .hero-art::after {
   position: absolute;
@@ -696,69 +700,84 @@ a:focus-visible,
   background: #ffdd70;
 }
 
-.book-stack {
-  width: 226px;
-  height: 174px;
+.hero-book-illustration {
+  width: min(86%, 320px);
   position: relative;
   z-index: 1;
-  margin-top: 40px;
-  transform: rotate(-7deg);
+  overflow: visible;
+  transform: rotate(-2deg);
 }
 
-.book {
-  height: 49px;
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  padding-left: 19px;
-  border: 2px solid var(--ink);
-  border-radius: 7px 10px 10px 7px;
-  box-shadow: 0 4px 0 var(--ink);
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  line-height: 1.2;
+.hero-book-shadow,
+.hero-stack-pages,
+.hero-stack-shell,
+.hero-stack-spine-mark,
+.hero-stack-bookmark,
+.hero-book-spark {
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.book-back {
-  width: 196px;
-  top: 8px;
-  right: 0;
-  color: var(--ink);
-  background: #ffdd70;
-  transform: rotate(8deg);
+.hero-book-shadow {
+  fill: #b4a0ed;
+  stroke: none;
 }
 
-.book-middle {
-  width: 213px;
-  top: 57px;
-  left: 2px;
-  color: #fff9ee;
-  background: var(--green);
-  transform: rotate(-5deg);
+.hero-stack-book {
+  stroke-width: 2.5;
 }
 
-.book-front {
-  width: 203px;
-  top: 108px;
-  left: 13px;
-  gap: 14px;
-  color: var(--ink);
-  background: #ff8e79;
-  transform: rotate(4deg);
+.hero-stack-shell {
+  stroke-width: 2.5;
 }
 
-.bookloop-stamp {
-  display: grid;
-  width: 30px;
-  height: 30px;
-  place-items: center;
-  border: 1.5px solid var(--ink);
-  border-radius: 50%;
-  font-size: 17px;
-  letter-spacing: -1px;
+.hero-stack-pages {
+  fill: #fff9ee;
+  stroke-width: 2;
+}
+
+.hero-stack-spine-mark {
+  fill: none;
+  stroke: rgb(41 35 61 / 48%);
+  stroke-width: 2;
+}
+
+.hero-stack-lettering {
+  fill: var(--ink);
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  stroke: none;
+}
+
+.hero-stack-book-bottom .hero-stack-lettering {
+  font-size: 10px;
+  letter-spacing: 0.3px;
+}
+
+.hero-stack-bookmark {
+  fill: #ffdd70;
+  stroke-width: 2;
+}
+
+.hero-stack-book-bottom .hero-stack-shell {
+  fill: #f2c95e;
+}
+
+.hero-stack-book-middle .hero-stack-shell {
+  fill: #a9c999;
+}
+
+.hero-stack-book-top .hero-stack-shell {
+  fill: #ff8e79;
+}
+
+.hero-book-spark {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 3;
 }
 
 .art-spark {
@@ -1049,8 +1068,8 @@ h2 {
     min-height: 285px;
   }
 
-  .book-stack {
-    transform: scale(0.85) rotate(-7deg);
+  .hero-book-illustration {
+    width: 82%;
   }
 
   .art-note {
@@ -1507,6 +1526,7 @@ h2 {
 .selected-chip:focus-visible,
 .clear-filters:focus-visible,
 .date-chip:focus-visible,
+.event-type-chip:focus-visible,
 .event-card:focus-within {
   outline: 2px solid var(--orange);
   outline-offset: 2px;
@@ -1651,8 +1671,121 @@ h2 {
 }
 
 .events-hero {
-  max-width: 720px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
   padding: 70px 0 45px;
+}
+
+.events-hero-copy {
+  max-width: 720px;
+}
+
+.events-hero-doodle {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 250px);
+  justify-self: end;
+  border-radius: 46% 54% 43% 57% / 49% 42% 58% 51%;
+  background: #d9cdfd;
+  transform: rotate(1.5deg);
+}
+
+.events-hero-doodle::before,
+.events-hero-doodle::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+}
+
+.events-hero-doodle::before {
+  inset: 12% 13%;
+  border: 1px dashed rgb(41 35 61 / 32%);
+  border-radius: 50%;
+}
+
+.events-hero-doodle::after {
+  right: 12%;
+  bottom: 12%;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: #ffdd70;
+}
+
+.events-hero-doodle svg {
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  display: block;
+  overflow: visible;
+}
+
+.doodle-calendar-shadow {
+  fill: #b7a3f0;
+}
+
+.doodle-calendar-paper {
+  fill: #fffdf8;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.doodle-calendar-top {
+  fill: #ff8e79;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.doodle-ring,
+.doodle-grid,
+.doodle-mark,
+.doodle-book,
+.doodle-book-line,
+.doodle-spark {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.doodle-ring {
+  stroke-width: 4;
+}
+
+.doodle-grid {
+  stroke: #c9c0da;
+  stroke-width: 4;
+}
+
+.doodle-mark {
+  stroke: #5b9c78;
+  stroke-width: 4;
+}
+
+.doodle-book {
+  fill: #d7e8d1;
+}
+
+.doodle-book-line {
+  stroke-width: 2;
+}
+
+.doodle-spark-one {
+  stroke: #ffdd70;
+}
+
+.doodle-spark-two {
+  stroke: #5b9c78;
+}
+
+.doodle-spark-three {
+  stroke: #ff654d;
+  stroke-width: 4;
 }
 
 .events-hero h1 {
@@ -1685,6 +1818,25 @@ h2 {
 .date-filter {
   display: grid;
   gap: 7px;
+}
+
+.event-type-filter {
+  display: grid;
+  flex-basis: 100%;
+  gap: 8px;
+}
+
+.event-type-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.event-type-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.4;
 }
 
 .event-city-filter > span,
@@ -1727,11 +1879,99 @@ h2 {
   font-weight: 600;
 }
 
+.event-type-chip {
+  min-height: 32px;
+  padding: 0 11px;
+  border: 1.5px solid var(--event-chip-border, #dfd6e8);
+  border-radius: 999px;
+  color: var(--event-chip-ink, var(--ink));
+  background: var(--event-chip-bg, #f3eff8);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 600;
+  transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+.event-type-chip[data-event-type="all"] {
+  --event-chip-bg: #f1edff;
+  --event-chip-border: #d8cef8;
+  --event-chip-ink: #49388f;
+  --event-chip-active: #5b43ad;
+}
+
+.event-type-chip[data-event-type="author-events"] {
+  --event-chip-bg: #ffede6;
+  --event-chip-border: #f4c2b2;
+  --event-chip-ink: #9c422f;
+  --event-chip-active: #d95942;
+}
+
+.event-type-chip[data-event-type="book-clubs"] {
+  --event-chip-bg: #f1eafd;
+  --event-chip-border: #d5c3f4;
+  --event-chip-ink: #6747a0;
+  --event-chip-active: #7957bc;
+}
+
+.event-type-chip[data-event-type="readings"] {
+  --event-chip-bg: #e8f3fb;
+  --event-chip-border: #b7d5eb;
+  --event-chip-ink: #326584;
+  --event-chip-active: #397fa5;
+}
+
+.event-type-chip[data-event-type="poetry-open-mic"] {
+  --event-chip-bg: #fceaf1;
+  --event-chip-border: #efc1d2;
+  --event-chip-ink: #984562;
+  --event-chip-active: #c45178;
+}
+
+.event-type-chip[data-event-type="kids-storytime"] {
+  --event-chip-bg: #fff3d8;
+  --event-chip-border: #efd59b;
+  --event-chip-ink: #82601c;
+  --event-chip-active: #bc861e;
+}
+
+.event-type-chip[data-event-type="workshops"] {
+  --event-chip-bg: #e6f4ec;
+  --event-chip-border: #b6dcc5;
+  --event-chip-ink: #356e4d;
+  --event-chip-active: #43885f;
+}
+
+.event-type-chip[data-event-type="community-fundraisers"] {
+  --event-chip-bg: #e4f2f1;
+  --event-chip-border: #b4d9d7;
+  --event-chip-ink: #316a68;
+  --event-chip-active: #418d89;
+}
+
+.event-type-chip[data-event-type="other"] {
+  --event-chip-bg: #f1eee8;
+  --event-chip-border: #d8d0c3;
+  --event-chip-ink: #625a4d;
+  --event-chip-active: #82745f;
+}
+
 .date-chip:hover,
-.date-chip[aria-pressed="true"] {
+.date-chip[aria-pressed="true"],
+.event-type-chip:hover {
   border-color: var(--green);
   color: #fff;
   background: var(--green);
+}
+
+.event-type-chip[aria-pressed="true"] {
+  border-color: var(--event-chip-active, var(--green));
+  color: var(--event-chip-active, var(--green));
+  background: var(--event-chip-bg, #f3eff8);
+  box-shadow: inset 0 0 0 1px var(--event-chip-active, var(--green));
+}
+
+.event-type-chip:hover {
+  transform: translateY(-1px);
 }
 
 .event-listings {
@@ -1783,14 +2023,75 @@ h2 {
 .event-card-meta {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
   margin-bottom: 6px;
 }
 
+.event-kind-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
 .event-kind {
-  color: var(--green);
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border: 1px solid #d8cef8;
+  border-radius: 999px;
+  color: #49388f;
+  background: #f1edff;
   font-size: 10px;
   font-weight: 700;
+}
+
+.event-kind[data-event-type="author-events"] {
+  border-color: #f4c2b2;
+  color: #9c422f;
+  background: #ffede6;
+}
+
+.event-kind[data-event-type="book-clubs"] {
+  border-color: #d5c3f4;
+  color: #6747a0;
+  background: #f1eafd;
+}
+
+.event-kind[data-event-type="readings"] {
+  border-color: #b7d5eb;
+  color: #326584;
+  background: #e8f3fb;
+}
+
+.event-kind[data-event-type="poetry-open-mic"] {
+  border-color: #efc1d2;
+  color: #984562;
+  background: #fceaf1;
+}
+
+.event-kind[data-event-type="kids-storytime"] {
+  border-color: #efd59b;
+  color: #82601c;
+  background: #fff3d8;
+}
+
+.event-kind[data-event-type="workshops"] {
+  border-color: #b6dcc5;
+  color: #356e4d;
+  background: #e6f4ec;
+}
+
+.event-kind[data-event-type="community-fundraisers"] {
+  border-color: #b4d9d7;
+  color: #316a68;
+  background: #e4f2f1;
+}
+
+.event-kind[data-event-type="other"] {
+  border-color: #d8d0c3;
+  color: #625a4d;
+  background: #f1eee8;
 }
 
 .event-card .sample-stamp {
@@ -1857,6 +2158,19 @@ h2 {
 
 .event-about {
   margin-top: 5px;
+}
+
+@media (max-width: 840px) {
+  .events-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .events-hero-doodle {
+    width: 150px;
+    justify-self: end;
+    margin-top: -22px;
+    margin-bottom: -20px;
+  }
 }
 
 @media (max-width: 720px) {
@@ -1932,7 +2246,14 @@ h2 {
   }
 
   .events-hero {
+    grid-template-columns: minmax(0, 1fr);
     padding: 53px 0 36px;
+  }
+
+  .events-hero-doodle {
+    width: 128px;
+    margin-top: -18px;
+    margin-bottom: -14px;
   }
 
   .events-hero h1 {
@@ -1954,6 +2275,10 @@ h2 {
   .event-date-filter,
   .date-filter {
     width: 100%;
+  }
+
+  .event-type-options {
+    gap: 6px;
   }
 
   .event-card {

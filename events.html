@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#fff9ee">
     <title>Upcoming Book Events — bookloop</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=book-stack-illustration">
     <script defer src="prototype-data.js"></script>
     <script defer src="events.js"></script>
   </head>
@@ -29,10 +29,27 @@
       </aside>
 
       <section class="events-hero" aria-labelledby="events-title">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> On the calendar</p>
-        <h1 id="events-title">Find a <span>bookish event.</span></h1>
-        <p class="intro-copy">Readings, book clubs, signings, and other reasons to leave the house with a tote bag.</p>
-        <a class="primary-link" href="#event-list">Find an event <span aria-hidden="true">↓</span></a>
+        <div class="events-hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> On the calendar</p>
+          <h1 id="events-title">Find a <span>bookish event.</span></h1>
+          <p class="intro-copy">Readings, book clubs, signings, and other reasons to leave the house with a tote bag.</p>
+          <a class="primary-link" href="#event-list">Find an event <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="events-hero-doodle" aria-hidden="true">
+          <svg viewBox="0 0 240 210" role="presentation">
+            <path class="doodle-spark doodle-spark-one" d="M37 39v18m-9-9h18" />
+            <path class="doodle-spark doodle-spark-two" d="M204 49v14m-7-7h14" />
+            <path class="doodle-calendar-shadow" d="M48 54h133a12 12 0 0 1 12 12v105a12 12 0 0 1-12 12H48a12 12 0 0 1-12-12V66a12 12 0 0 1 12-12Z" />
+            <path class="doodle-calendar-paper" d="M52 48h125a12 12 0 0 1 12 12v105a12 12 0 0 1-12 12H52a12 12 0 0 1-12-12V60a12 12 0 0 1 12-12Z" />
+            <path class="doodle-calendar-top" d="M40 70V60a12 12 0 0 1 12-12h125a12 12 0 0 1 12 12v10Z" />
+            <path class="doodle-ring" d="M75 41v18m67-18v18" />
+            <path class="doodle-grid" d="M62 91h16m12 0h16m12 0h16m12 0h16M62 113h16m12 0h16m12 0h16m12 0h16M62 135h16m12 0h16m12 0h16" />
+            <path class="doodle-mark" d="m148 129 7 7 14-17" />
+            <path class="doodle-book" d="m152 151 20-6 15 9v35l-15-9-20 6-16-9v-35Z" />
+            <path class="doodle-book-line" d="m152 151 1 35m20-41v35m-34-21 13 7 20-6" />
+            <path class="doodle-spark doodle-spark-three" d="m31 149 5 5m0-5-5 5" />
+          </svg>
+        </div>
       </section>
 
       <section class="event-finder" id="event-list" aria-labelledby="event-finder-title">
@@ -68,6 +85,22 @@
             <span>Or pick a day</span>
             <input id="specific-date" type="date">
           </label>
+
+          <div class="event-type-filter">
+            <span class="filter-label" id="event-type-label">Event type</span>
+            <div class="event-type-options" role="group" aria-labelledby="event-type-label">
+              <button class="event-type-chip" type="button" data-event-type="all" aria-pressed="true">Any type</button>
+              <button class="event-type-chip" type="button" data-event-type="author-events" aria-pressed="false">Author events</button>
+              <button class="event-type-chip" type="button" data-event-type="book-clubs" aria-pressed="false">Book clubs</button>
+              <button class="event-type-chip" type="button" data-event-type="readings" aria-pressed="false">Readings</button>
+              <button class="event-type-chip" type="button" data-event-type="poetry-open-mic" aria-pressed="false">Poetry &amp; open mic</button>
+              <button class="event-type-chip" type="button" data-event-type="kids-storytime" aria-pressed="false">Kids &amp; storytime</button>
+              <button class="event-type-chip" type="button" data-event-type="workshops" aria-pressed="false">Workshops</button>
+              <button class="event-type-chip" type="button" data-event-type="community-fundraisers" aria-pressed="false">Community &amp; fundraisers</button>
+              <button class="event-type-chip" type="button" data-event-type="other" aria-pressed="false">Other</button>
+            </div>
+            <p class="event-type-hint">Match any selected type; combine with city and date.</p>
+          </div>
         </div>
 
         <div id="event-listings" class="event-listings" aria-live="polite"></div>
