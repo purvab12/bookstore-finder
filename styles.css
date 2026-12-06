@@ -1204,12 +1204,18 @@ h2 {
 .about-story {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(300px, 1.05fr);
-  gap: clamp(32px, 7vw, 82px);
-  align-items: center;
+  column-gap: clamp(32px, 7vw, 82px);
+  row-gap: 0;
+  align-items: start;
   padding: clamp(48px, 8vw, 92px) 0 64px;
 }
 
 .about-story-copy {
+  display: contents;
+}
+
+.about-story-copy > * {
+  grid-column: 1;
   max-width: 510px;
 }
 
@@ -1236,6 +1242,9 @@ h2 {
 
 .about-photo {
   position: relative;
+  grid-column: 2;
+  grid-row: 1 / span 6;
+  align-self: center;
   margin: 0;
   padding: 12px 12px 48px;
   border: 1px solid rgb(41 35 61 / 12%);
@@ -1315,7 +1324,8 @@ h2 {
 @media (max-width: 720px) {
   .about-story {
     grid-template-columns: 1fr;
-    gap: 32px;
+    column-gap: 0;
+    row-gap: 0;
     padding: 46px 0 42px;
   }
 
@@ -1330,13 +1340,15 @@ h2 {
 
   .about-photo {
     width: min(100% - 10px, 460px);
+    grid-column: 1;
+    grid-row: auto;
     justify-self: center;
+    margin: 12px auto 28px;
   }
 
   .about-photo img {
-    height: min(112vw, 500px);
-    min-height: 340px;
-    object-position: center 68%;
+    height: clamp(220px, 68vw, 280px);
+    object-position: center 70%;
   }
 
   .about-note {
