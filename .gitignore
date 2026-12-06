@@ -1,0 +1,25 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+.vercel/
+playwright-report/
+test-results/
+# Legacy assets copied during predev/prebuild.
+/public/about.html
+/public/events.html
+/public/events.js
+/public/styles.css
+/public/prototype-data.js
+/public/group_photo.jpg
+
+/public/app.js
+/public/directory.html
+/public/bookloop-leaflet/
+
+# Local Supabase CLI state can contain development credentials.
+/supabase/.branches/
+/supabase/.temp/

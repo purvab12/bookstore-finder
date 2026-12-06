@@ -1,10 +1,52 @@
 # bookloop
 
-A playful, small static bookstore finder for the pilot cities Singapore, New York City, and Chicago.
+A bookstore finder for Singapore, New York City, and Chicago. The database-backed app uses Next.js and Supabase. The hosted directory reuses the original HTML and styles, and loads published listings when a city is selected. The original static site still works with sample data.
 
-## Run locally
+## Run the database-backed app locally
 
-Serve this folder with any static file server (for example, `python -m http.server 8000`) and open the local address in a browser. Serving over HTTP avoids cross-origin restrictions that can affect `file://` pages. The prototype loads Leaflet and map tiles over the internet.
+Use Node.js 22, npm, Docker with its daemon running, and the [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started). Run from the repository root.
+
+```sh
+npm install
+supabase start
+supabase db reset --local
+cp .env.example .env.local
+```
+
+Copy the API URL and the Publishable key (called the anon key in older CLI versions) from `supabase status` into `.env.local`. Use only the browser-safe key, never the service-role key. The reset command above targets the local database and replaces its contents with the migrations and sample fixtures.
+
+```sh
+npm run dev
+```
+
+Open [the directory](http://localhost:3000/bookstores) or [the admin workspace](http://localhost:3000/admin). The local seed provides nine fictional listings and two disposable accounts.
+
+| Local test role | Email | Password |
+| --- | --- | --- |
+| Admin | `admin@bookloop.test` | `Bookloop-local-admin-123!` |
+| Signed-in non-admin | `reader@bookloop.test` | `Bookloop-local-reader-123!` |
+
+These accounts are for the local database only. See the [production admin setup](supabase/README.md#hosted-projects-later) for individually provisioned accounts.
+
+### Verify the migration
+
+```sh
+npm run typecheck
+npm run build
+node scripts/check-seed.mjs
+supabase test db
+npx playwright install chromium
+npm run test:e2e
+```
+
+Stop the dev server before Playwright. The suite launches its own Next.js server on port 3000 and expects the local Supabase stack to be running with the sample data. Do not point it at production.
+
+For component relationships and the deployment sequence, see [the implementation plan](DATABASE_IMPLEMENTATION_PLAN.md).
+For the later Vercel setup, select Node.js 22 and use `npm run build` as the build command so the prebuild step stages the legacy About and Events pages.
+
+## Run the original static prototype
+
+Serve this folder with `python3 -m http.server 8000` and open [the prototype](http://localhost:8000). It loads Leaflet and map tiles over the internet.
 
 ## Prototype data
 
