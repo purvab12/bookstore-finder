@@ -1,4 +1,10 @@
-const { cities, categories, stores } = window.bookloopPrototypeData;
+const { cities, categories, stores: sampleStores } = window.bookloopPrototypeData;
+const directoryApi = document.body.dataset.directoryApi;
+let stores = directoryApi ? [] : sampleStores;
+let cityRequest;
+const listingNotes = [".prototype-banner > span:last-child", ".data-credit", ".about-copy", ".map-note"]
+  .map(selector => document.querySelector(selector));
+const originalListingNotes = listingNotes.map(note => note?.innerHTML);
 const cityButtons = [...document.querySelectorAll(".city-card")];
 const explorer = document.querySelector("#explorer");
 const explorerTitle = document.querySelector("#explorer-title");
@@ -72,7 +78,7 @@ function matchingStores() {
     }
 
     return chosenCategories.every(([category, selected]) =>
-      [...selected].some((tag) => store.tags[category].includes(tag)),
+      [...selected].some((tag) => (store.tags[category] ?? []).includes(tag)),
     );
   });
 }
@@ -88,15 +94,32 @@ function renderTagPills(store) {
 }
 
 function renderStores() {
-  if (!activeCity) return;
+  if (!activeCity || cityRequest) return;
 
   const visibleStores = matchingStores();
   const cityStores = stores.filter((store) => store.city === activeCity);
   const hasFilters = searchInput.value.trim() || [...selectedTags.values()].some((values) => values.size);
-  resultsCount.textContent = hasFilters
+  if (directoryApi) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("city", activeCity);
+    if (searchInput.value.trim()) url.searchParams.set("q", searchInput.value.trim());
+    else url.searchParams.delete("q");
+    url.searchParams.delete("tag");
+    for (const values of selectedTags.values()) {
+      for (const value of values) url.searchParams.append("tag", value);
+    }
+    window.history.replaceState(null, "", url);
+  }
+  const hasRealData = directoryApi && cityStores.some(store => !store.sample);
+  if (directoryApi) updateListingNotes(hasRealData);
+  resultsCount.textContent = directoryApi && (hasRealData || !cityStores.length)
+    ? `${visibleStores.length}${hasFilters ? ` of ${cityStores.length}` : ""} bookshops`
+    : hasFilters
     ? `${visibleStores.length} of ${cityStores.length} sample bookshops`
     : `${cityStores.length} sample bookshops to explore`;
-  statusMessage.textContent = visibleStores.length
+  statusMessage.textContent = directoryApi && (hasRealData || !cityStores.length)
+    ? (visibleStores.length ? "" : "No bookshops match. Try another combo or clear your filters.")
+    : visibleStores.length
     ? "Demo matches only — sample shops and vibe tags aren’t real listings."
     : "No sample shops match those vibes. Try another combo or clear your filters.";
   storeList.replaceChildren();
@@ -109,15 +132,17 @@ function renderStores() {
     button.className = "store-button";
     button.type = "button";
     button.dataset.storeId = store.id;
+    const isSample = !directoryApi || store.sample;
     button.innerHTML = `
-      <span class="store-card-heading"><span class="store-name">${escapeHtml(store.name)}</span><span class="sample-stamp">SAMPLE</span></span>
-      <span class="store-address">${escapeHtml(store.neighborhood)} · sample neighborhood</span>
+      <span class="store-card-heading"><span class="store-name">${escapeHtml(store.name)}</span>${isSample ? '<span class="sample-stamp">SAMPLE</span>' : ""}</span>
+      <span class="store-address">${escapeHtml(isSample ? `${store.neighborhood} · sample neighborhood` : (store.address || store.neighborhood))}</span>
       <span class="store-tags">${renderTagPills(store)}</span>`;
     button.addEventListener("click", () => focusStore(store));
     item.append(button);
     storeList.append(item);
   }
 
+  if (!markersLayer) return;
   markersLayer.clearLayers();
   markersByStore.clear();
   const icon = bookshopIcon();
@@ -139,6 +164,19 @@ function renderStores() {
   }
 }
 
+function updateListingNotes(hasRealData) {
+  const notices = [
+    "Listings marked as samples and the prototype events are fictional.",
+    "Listings marked as samples are fictional.",
+    "Explore bookshops and example vibe tags in Singapore, New York City, and Chicago.",
+    'Map tiles © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>',
+  ];
+  listingNotes.forEach((note, index) => {
+    const copy = hasRealData ? notices[index] : originalListingNotes[index];
+    if (note && note.innerHTML !== copy) note.innerHTML = copy;
+  });
+}
+
 function popupFor(store) {
   const tags = tagsFor(store)
     .slice(0, 4)
@@ -147,12 +185,14 @@ function popupFor(store) {
       return tag ? `<span class="popup-tag">${tag.emoji} ${escapeHtml(tag.label)}</span>` : "";
     })
     .join("");
+  const isSample = !directoryApi || store.sample;
   return `
     <div class="store-popup">
-      <span class="sample-stamp">SAMPLE LISTING</span>
+      ${isSample ? '<span class="sample-stamp">SAMPLE LISTING</span>' : ""}
       <p class="popup-title">${escapeHtml(store.name)}</p>
-      <div>${escapeHtml(store.neighborhood)} · fictional demo location</div>
+      <div>${escapeHtml(isSample ? `${store.neighborhood} · fictional demo location` : (store.address || store.neighborhood))}</div>
       <div class="popup-tags">${tags}</div>
+      ${store.href ? `<a class="primary-link popup-profile-link" href="${escapeHtml(store.href)}">View bookstore profile <span aria-hidden="true">↗</span></a>` : ""}
     </div>`;
 }
 
@@ -172,6 +212,10 @@ function selectStore(storeId) {
 }
 
 function focusStore(store) {
+  if (!markersLayer) {
+    if (store.href) window.location.assign(store.href);
+    return;
+  }
   getMap().setView(store.location, 16);
   selectStore(store.id);
   const marker = markersByStore.get(store.id);
@@ -245,10 +289,11 @@ function setActiveCategory(category) {
   renderVibeOptions();
 }
 
-function loadCity(cityId) {
-  const city = cities[cityId];
+async function loadCity(cityId, filters) {
+  const city = Object.hasOwn(cities, cityId) ? cities[cityId] : null;
   if (!city) return;
 
+  cityRequest?.abort();
   activeCity = cityId;
   for (const values of selectedTags.values()) values.clear();
   searchInput.value = "";
@@ -261,12 +306,40 @@ function loadCity(cityId) {
     button.setAttribute("aria-pressed", String(button.dataset.city === cityId));
   });
 
+  if (filters) {
+    searchInput.value = filters.get("q") ?? "";
+    for (const [category, values] of selectedTags) {
+      for (const tag of filters.getAll("tag")) {
+        if (categories[category].some(item => item.id === tag)) values.add(tag);
+      }
+    }
+  }
   setActiveCategory("selection");
   renderSelectedVibes();
-  getMap().setView(city.center, city.zoom);
-  markersLayer.clearLayers();
+  if (typeof L !== "undefined") getMap().setView(city.center, city.zoom);
+  markersLayer?.clearLayers();
+  if (!filters) explorer.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (directoryApi) {
+    const request = new AbortController();
+    cityRequest = request;
+    stores = [];
+    storeList.replaceChildren();
+    try {
+      const response = await fetch(`${directoryApi}?city=${encodeURIComponent(cityId)}`, { signal: request.signal });
+      if (!response.ok) throw new Error("Directory unavailable");
+      const shops = await response.json();
+      if (cityRequest !== request) return;
+      stores = shops;
+    } catch {
+      if (cityRequest !== request) return;
+      statusMessage.textContent = "Couldn’t load bookshops. Select the city again to retry.";
+      resultsCount.textContent = "";
+      return;
+    } finally {
+      if (cityRequest === request) cityRequest = undefined;
+    }
+  }
   renderStores();
-  explorer.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 cityButtons.forEach((button) => {
@@ -299,9 +372,17 @@ clearFiltersButton.addEventListener("click", () => {
 });
 
 changeCityButton.addEventListener("click", () => {
+  cityRequest?.abort();
+  cityRequest = undefined;
   activeCity = undefined;
   explorer.hidden = true;
-  markersLayer.clearLayers();
+  markersLayer?.clearLayers();
+  if (directoryApi) {
+    updateListingNotes(false);
+    const url = new URL(window.location.href);
+    for (const key of ["city", "q", "tag"]) url.searchParams.delete(key);
+    window.history.replaceState(null, "", url);
+  }
   for (const values of selectedTags.values()) values.clear();
   searchInput.value = "";
   searchInput.disabled = true;
@@ -315,3 +396,8 @@ window.addEventListener("resize", () => {
 
 renderVibeOptions();
 renderSelectedVibes();
+
+if (directoryApi) {
+  const filters = new URLSearchParams(window.location.search);
+  if (filters.has("city")) loadCity(filters.get("city"), filters);
+}

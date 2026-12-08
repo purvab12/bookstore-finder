@@ -1,0 +1,39 @@
+.bl-eyebrow { color: var(--green-dark); }
+.bl-hero, .bl-panel { margin-block: 2.2rem 1.4rem; }
+.bl-hero h1, .bl-panel h1 { font-family: "Space Grotesk", sans-serif; margin: .2rem 0; font-size: clamp(2rem, 7vw, 4rem); line-height: 1.06; }
+.bl-eyebrow { font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+.bl-panel, .bl-card { background: var(--paper); border: 1px solid var(--line); border-radius: 1.15rem; padding: 1.2rem; }
+.bl-form fieldset { border: 1px solid var(--line); border-radius: .6rem; padding: .75rem; }
+.bl-form-row, .bl-actions { display: flex; gap: .9rem; flex-wrap: wrap; align-items: end; }
+.bl-field { display: grid; gap: .3rem; margin-bottom: .75rem; font-weight: 600; min-width: 0; }
+.bl-field input, .bl-field select, .bl-field textarea { font: inherit; background: white; border: 1px solid var(--line); border-radius: .4rem; padding: .55rem; width: 100%; min-width: 0; }
+.bl-checks { display: flex; flex-wrap: wrap; gap: .65rem 1rem; }
+.bl-panel button:not(.primary-link):not(.header-link) { display: inline-block; padding: .55rem .8rem; border-radius: .45rem; border: 1px solid var(--green-dark); background: var(--green-dark); color: var(--paper); text-decoration: none; cursor: pointer; }
+.bl-list { list-style-type: none; padding: 0; margin: 0; display: grid; gap: .65rem; }
+.bl-card h2 { margin: 0 0 .4rem; font-size: 1.25rem; }
+.bl-card p { margin: .4rem 0; }
+.bl-map { min-height: 340px; border: 1px solid var(--line); border-radius: 1.15rem; background: var(--paper-deep); }
+.bl-map-wrap { isolation: isolate; }
+.bl-form { max-width: 50rem; }
+.bl-form-row > * { flex: 1 1 12rem; }
+.bl-form .bl-map-wrap { margin-block: .8rem 1rem; }
+.bl-actions { margin-block: 1rem; }
+.bl-profile section { margin-block: 1.5rem; }
+.bl-profile .bl-preserve { white-space: pre-wrap; }
+.bl-photos { display: flex; flex-wrap: wrap; }
+.bl-photos figure { max-width: 300px; margin: 0 1rem 1rem 0; }
+.bl-photos img { display: block; width: 100%; height: auto; border-radius: .5rem; }
+@media (max-width: 700px) {
+  .bl-map { min-height: 260px; }
+}
+
+
+/* The admin workspace borrows its controls and typography from the directory. */
+.bl-admin { padding-block: .5rem 2rem; }
+.bl-admin .bl-hero h1 { letter-spacing: -.045em; }
+.bl-admin .bl-panel, .bl-admin .bl-card { background: var(--paper); box-shadow: 0 4px 0 var(--paper-deep); }
+.bl-admin .bl-card h2 { font-family: "Space Grotesk", sans-serif; }
+.bl-admin .bl-actions { align-items: center; }
+.bl-admin .header-link { display: inline-flex; align-items: center; min-height: 40px; cursor: pointer; }
+.bl-admin .bl-field :is(input, select, textarea):focus-visible,
+.bl-admin button.header-link:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }

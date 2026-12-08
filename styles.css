@@ -1678,6 +1678,14 @@ h2 {
   margin-bottom: 6px;
 }
 
+.leaflet-container .popup-profile-link {
+  min-height: 40px;
+  margin-top: 12px;
+  padding-inline: 12px;
+  gap: 8px;
+  color: var(--paper);
+}
+
 .popup-title {
   margin: 0 0 3px;
   color: var(--ink);

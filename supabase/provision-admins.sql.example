@@ -1,0 +1,11 @@
+-- Run manually as a trusted SQL operator, after provisioning and verifying the
+-- three production identities in Supabase Auth. Do not commit the filled file.
+-- The foreign key validates each Auth UUID. A duplicate UUID in this input
+-- fails the single statement and grants no partial set of roles.
+insert into public.users (id, display_name, role)
+values
+  ('<Purva Auth UUID>', 'Purva', 'admin'),
+  ('<Suzy Auth UUID>', 'Suzy', 'admin'),
+  ('<Wen Auth UUID>', 'Wen', 'admin')
+on conflict (id) do update
+set display_name = excluded.display_name, role = excluded.role;
